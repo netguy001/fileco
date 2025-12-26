@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Converter - Convert Any File Format</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>📁 File Converter</h1>
+            <p>Convert your files instantly - Fast, Free & Secure</p>
+        </header>
+
+        <div class="converter-box">
+            <!-- Upload Area -->
+            <div class="upload-area" id="uploadArea">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <p class="upload-text">Drag & drop your file here</p>
+                <p class="upload-subtext">or click to browse</p>
+                <p class="upload-limit">Maximum file size: 50MB</p>
+                <input type="file" id="fileInput" hidden>
+            </div>
+
+            <!-- File Info Display -->
+            <div class="file-info" id="fileInfo" style="display: none;">
+                <div class="file-icon" id="fileIcon">📄</div>
+                <div class="file-details">
+                    <span class="file-name" id="fileName"></span>
+                    <span class="file-size" id="fileSize"></span>
+                    <span class="file-type" id="fileType"></span>
+                </div>
+                <button class="btn-remove" id="removeBtn" title="Remove file">×</button>
+            </div>
+
+            <!-- Format Selector -->
+            <div class="format-selector" id="formatSelector" style="display: none;">
+                <label for="formatSelect">Convert to:</label>
+                <select id="formatSelect">
+                    <option value="">Select format...</option>
+                </select>
+            </div>
+
+            <!-- Convert Button -->
+            <button class="btn-convert" id="convertBtn" style="display: none;">
+                <span class="btn-text">Convert File</span>
+                <span class="btn-icon">→</span>
+            </button>
+
+            <!-- Progress Bar -->
+            <div class="progress-container" id="progressContainer" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-text" id="progressText">Converting...</p>
+            </div>
+
+            <!-- Status Message -->
+            <div class="status-message" id="statusMessage"></div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">⚡</div>
+                <h3>Lightning Fast</h3>
+                <p>Quick conversions with optimized processing</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🔒</div>
+                <h3>Secure & Private</h3>
+                <p>Files are automatically deleted after conversion</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎯</div>
+                <h3>High Quality</h3>
+                <p>Maintains file quality during conversion</p>
+            </div>
+        </div>
+
+        <!-- Supported Formats -->
+        <div class="supported-formats">
+            <h3>Supported Formats</h3>
+            <div class="format-grid">
+                <div class="format-category">
+                    <h4>Documents</h4>
+                    <p>PDF, DOCX, TXT, HTML</p>
+                </div>
+                <div class="format-category">
+                    <h4>Spreadsheets</h4>
+                    <p>XLSX, XLS, CSV, JSON</p>
+                </div>
+                <div class="format-category">
+                    <h4>Images</h4>
+                    <p>JPG, PNG, WEBP, BMP</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2024 File Converter. Made with ❤️</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/converter.js') }}"></script>
+</body>
+
+</html>
